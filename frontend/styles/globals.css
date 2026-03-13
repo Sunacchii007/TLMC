@@ -1,0 +1,511 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@400;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth scrolling */
+html { scroll-behavior: smooth; }
+
+/* Custom global styles */
+html, body, #__next {
+  height: 100%;
+}
+
+body {
+  @apply bg-gray-50 text-text-light antialiased font-sans;
+}
+
+.container {
+  @apply max-w-7xl mx-auto px-6;
+}
+
+/* Serif headings */
+.heading-serif { font-family: 'Playfair Display', serif; }
+
+/* Buttons */
+.btn-primary {
+  @apply inline-flex items-center gap-2 bg-gold-main text-primary-darker font-semibold py-3 px-6 rounded-lg shadow-md transition-transform transform hover:bg-gold-dark;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(191, 154, 86, 0.3); }
+
+.btn-gold {
+  @apply inline-flex items-center gap-2 text-primary-darker font-semibold py-3 px-6 rounded-lg transition-transform transform;
+  background: linear-gradient(90deg, #BF9A56 0%, #BF925A 100%);
+}
+
+.btn-outline-white { @apply inline-flex items-center gap-2 border border-white text-white py-3 px-5 rounded-lg; }
+
+.btn-outline-dark { @apply inline-flex items-center gap-2 border border-gray-300 text-gray-700 py-3 px-5 rounded-lg; }
+
+/* Gradient text */
+.gradient-text { @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-main to-gold-dark; }
+
+/* Floating blob */
+.floating-blob {
+  position: absolute;
+  right: -8%;
+  left: auto;
+  top: -10%;
+  width: 44rem;
+  height: 44rem;
+  border-radius: 50%;
+  filter: blur(96px);
+  opacity: 0.25;
+  background: radial-gradient(circle at 30% 30%, rgba(191, 154, 86, 0.6) 0%, rgba(191, 146, 90, 0.4) 35%, rgba(191, 154, 86, 0.2) 70%);
+  mix-blend-mode: screen;
+  animation: blob 10s infinite;
+}
+
+@media (max-width: 640px) {
+  .floating-blob {
+    right: -30%;
+    top: -30%;
+    width: 28rem;
+    height: 28rem;
+    opacity: 0.45;
+    filter: blur(70px);
+  }
+}
+
+/* Keyframes applied in tailwind config but keep a CSS fallback for older setups */
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+/* Utility cards */
+.card-hover { @apply transition shadow-sm hover:-translate-y-1 hover:shadow-md; }
+
+/* dark hero tweaks */
+.hero-dark {
+  position: relative;
+  overflow: hidden;
+  color: #F2F2F2;
+  background-image: radial-gradient(circle at 10% 10%, rgba(242, 242, 242, 0.02), transparent 10%), linear-gradient(180deg, #061426 0%, #051220 100%);
+  background-size: cover;
+}
+
+.hero-dark::before {
+  /* subtle right-side vignette to focus text */
+  content: '';
+  position: absolute;
+  right: -10%;
+  top: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(6, 20, 38, 0) 20%, rgba(6, 20, 38, 0.12) 50%, rgba(2, 8, 13, 0.6) 100%);
+  pointer-events: none;
+}
+
+.hero-dark .container { position: relative; z-index: 10; }
+
+.hero-portrait { overflow: visible; }
+.hero-portrait img { object-position: right center; object-fit: cover; transition: transform 400ms cubic-bezier(.2,.8,.2,1); }
+.hero-portrait:hover img { transform: translateY(-6px) scale(1.02); }
+
+/* Features checks */
+.check-gold { color: #bfa66b; }
+
+/* Logos */
+.logo-gray { filter: grayscale(100%) opacity(0.6); }
+
+/* ============================================
+   Leadership Theme Styles
+   ============================================ */
+
+/* Color Variables */
+:root {
+  --gold-primary: #BF9A56;
+  --gold-secondary: #BF925A;
+  --gold-hover: #D4AF6F;
+  --gold-hover-secondary: #C9A560;
+  --gold-dark-text: #061426;
+  --dark-bg-start: #061426;
+  --dark-bg-mid: #051220;
+  --dark-bg-end: #02080D;
+}
+
+/* Hero & CTA Dark Background - Enhanced Professional Gradient */
+.bg-dark-gradient {
+  background: 
+    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(191, 154, 86, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 50% at 80% 80%, rgba(242, 242, 242, 0.02) 0%, transparent 50%),
+    linear-gradient(135deg, 
+      var(--dark-bg-start) 0%, 
+      var(--dark-bg-mid) 25%, 
+      #051220 50%, 
+      var(--dark-bg-mid) 75%, 
+      var(--dark-bg-end) 100%
+    );
+  background-size: 100% 100%;
+}
+
+.bg-dark-gradient-overlay {
+  background: 
+    radial-gradient(ellipse at top right, rgba(242, 242, 242, 0.08) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(191, 154, 86, 0.05) 0%, transparent 50%);
+}
+
+/* Hero blurred blob shape (used in Hero section) */
+.hero-blob {
+  position: relative;
+  left: 50%;
+  aspect-ratio: 1155 / 678;
+  width: 36.125rem; /* matches Tailwind example sizing */
+  transform: translateX(-50%) rotate(30deg);
+}
+
+@media (min-width: 640px) {
+  .hero-blob {
+    width: 72.1875rem;
+  }
+}
+
+/* Gold Button - Primary */
+.btn-gold-primary {
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-secondary) 100%);
+  color: var(--gold-dark-text);
+  box-shadow: 0 4px 14px 0 rgba(212, 175, 55, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-gold-primary:hover {
+  background: linear-gradient(135deg, var(--gold-hover) 0%, var(--gold-hover-secondary) 100%);
+  box-shadow: 0 6px 20px 0 rgba(212, 175, 55, 0.4);
+}
+
+/* Gold Button - Outline */
+.btn-gold-outline {
+  border: 1.5px solid var(--gold-primary);
+  background: rgba(10, 15, 30, 0.6);
+  backdrop-filter: blur(10px);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-gold-outline:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--gold-hover);
+}
+
+/* Gold Accent Colors */
+.text-gold { color: var(--gold-primary); }
+.bg-gold-light { background: rgba(212, 175, 55, 0.1); }
+.border-gold { border-color: var(--gold-primary); }
+.border-gold-hover:hover { border-color: var(--gold-hover); }
+
+/* Pricing Card Highlight */
+.pricing-card-highlight {
+  border-color: var(--gold-primary) !important;
+}
+
+/* Pricing Button - Highlighted */
+.btn-pricing-highlight {
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-secondary) 100%);
+  color: var(--gold-dark-text);
+}
+
+/* Pricing Button - Outline */
+.btn-pricing-outline {
+  border: 2px solid var(--gold-primary);
+  background: transparent;
+  color: var(--gold-dark-text);
+  transition: all 0.3s ease;
+}
+
+.btn-pricing-outline:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+/* Quote Border */
+.quote-border-gold {
+  border-left-color: var(--gold-primary);
+}
+
+/* Icon Gold Color */
+.icon-gold {
+  color: var(--gold-primary);
+}
+
+/* Input Dark Theme */
+.input-dark {
+  background: rgba(242, 242, 242, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(191, 154, 86, 0.2);
+  color: #F2F2F2;
+}
+
+.input-dark::placeholder {
+  color: rgba(242, 242, 242, 0.4);
+}
+
+.input-dark:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(191, 154, 86, 0.4);
+  border-color: transparent;
+}
+
+/* Make mockup image float on hover */
+.mockup-card { @apply rounded-xl overflow-hidden shadow-sm bg-primary-darker/50 transition-transform border border-gold-main/20; }
+.mockup-card:hover { @apply -translate-y-1 shadow-lg; }
+
+/* small input */
+.input-pill { @apply rounded-full border border-gold-main px-4 py-3 bg-primary-darker/50 text-text-light focus:outline-none focus:ring-2 focus:ring-gold-main; }
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .floating-blob { animation: none !important; }
+  .mockup-card { transition: none !important; }
+}
+/* Keyframes applied in tailwind config but keep a CSS fallback for older setups */
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+/* Utility cards */
+.card-hover { @apply transition shadow-sm hover:-translate-y-1 hover:shadow-md; }
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .floating-blob { animation: none !important; }
+  .mockup-card { transition: none !important; }
+}
+
+/* Make mockup image float on hover */
+.mockup-card { @apply rounded-xl overflow-hidden shadow-sm bg-primary-darker/50 transition-transform border border-gold-main/20; }
+.mockup-card:hover { @apply -translate-y-1 shadow-lg; }
+
+/* small input */
+.input-pill { @apply rounded-full border border-gold-main px-4 py-3 bg-primary-darker/50 text-text-light focus:outline-none focus:ring-2 focus:ring-gold-main; } 
+
+/* ============================================
+   Perfect Navbar Styles
+   ============================================ */
+
+/* Navbar Base */
+.navbar-main {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all 0.3s ease-in-out;
+}
+
+.navbar-transparent {
+  background: rgba(6, 20, 38, 0.1);
+  color: #F2F2F2;
+}
+
+.navbar-scrolled {
+  background: #F2F2F2;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 4px 24px rgba(6, 20, 38, 0.1);
+  border-bottom: 1px solid rgba(191, 154, 86, 0.15);
+  color: #061426;
+}
+
+/* Logo */
+.navbar-logo {
+  transition: transform 0.3s ease;
+}
+
+.navbar-logo:hover {
+  transform: scale(1.02);
+}
+
+.navbar-logo-light {
+  filter: brightness(0) invert(1);
+}
+
+.navbar-logo-dark {
+  filter: none;
+}
+
+/* Desktop Navigation Links */
+.navbar-link {
+  @apply relative px-4 py-2 text-sm font-medium transition-all duration-300;
+  color: inherit;
+}
+
+.navbar-transparent .navbar-link {
+  color: rgba(242, 242, 242, 0.9);
+}
+
+.navbar-scrolled .navbar-link {
+  color: #061426;
+}
+
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-secondary) 100%);
+  transition: transform 0.3s ease;
+}
+
+.navbar-link:hover {
+  color: var(--gold-primary);
+}
+
+.navbar-link:hover::after,
+.navbar-link-active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.navbar-link-active {
+  color: var(--gold-primary);
+  font-weight: 600;
+}
+
+.navbar-scrolled .navbar-link-active {
+  color: var(--gold-primary);
+}
+
+/* CTA Button */
+.navbar-cta {
+  @apply btn-gold-primary px-6 py-2.5 text-sm font-medium rounded-lg;
+  white-space: nowrap;
+}
+
+/* Mobile Menu Toggle */
+.navbar-menu-toggle {
+  @apply relative p-2 rounded-lg transition-colors;
+  color: inherit;
+}
+
+.navbar-transparent .navbar-menu-toggle {
+  color: white;
+}
+
+.navbar-scrolled .navbar-menu-toggle {
+  color: #1a1a1a;
+}
+
+.navbar-menu-toggle:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.navbar-scrolled .navbar-menu-toggle:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.navbar-menu-line {
+  background: currentColor;
+  border-radius: 2px;
+}
+
+/* Mobile Menu Overlay */
+.navbar-mobile-overlay {
+  @apply fixed inset-0 z-50 lg:hidden;
+  pointer-events: none;
+}
+
+.navbar-mobile-overlay.navbar-mobile-open {
+  pointer-events: auto;
+}
+
+.navbar-mobile-backdrop {
+  @apply absolute inset-0 bg-black/50;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.navbar-mobile-open .navbar-mobile-backdrop {
+  opacity: 1;
+}
+
+/* Mobile Menu Panel */
+.navbar-mobile-panel {
+  @apply absolute right-0 top-0 h-full w-80 max-w-[85vw] shadow-2xl;
+  background: linear-gradient(180deg, #061426 0%, #051220 100%);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar-mobile-panel-open {
+  transform: translateX(0);
+}
+
+/* Mobile Close Button */
+.navbar-close-btn {
+  @apply p-2 rounded-lg text-gold-main hover:bg-gold-main/10 transition-colors;
+}
+
+/* Mobile Navigation Links */
+.navbar-mobile-link {
+  @apply block px-4 py-3 text-base font-medium text-text-light rounded-lg transition-all duration-200;
+  position: relative;
+}
+
+.navbar-mobile-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px;
+  height: 60%;
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-secondary) 100%);
+  border-radius: 0 2px 2px 0;
+  transition: transform 0.2s ease;
+}
+
+.navbar-mobile-link:hover {
+  background: rgba(191, 154, 86, 0.1);
+  color: var(--gold-primary);
+  padding-left: 1.5rem;
+}
+
+.navbar-mobile-link:hover::before,
+.navbar-mobile-link-active::before {
+  transform: translateY(-50%) scaleY(1);
+}
+
+.navbar-mobile-link-active {
+  background: rgba(191, 154, 86, 0.1);
+  color: var(--gold-primary);
+  font-weight: 600;
+  padding-left: 1.5rem;
+}
+
+/* Mobile CTA */
+.navbar-mobile-cta {
+  @apply btn-gold-primary w-full text-center py-3 px-6 rounded-lg font-medium;
+}
+
+/* Smooth scroll offset */
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .navbar-main,
+  .navbar-link,
+  .navbar-mobile-panel,
+  .navbar-mobile-backdrop {
+    transition: none !important;
+  }
+}
+
