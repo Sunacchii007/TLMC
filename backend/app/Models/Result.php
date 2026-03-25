@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Result extends Model
 {
     protected $fillable = [
+        'slug',
         'title',
         'description',
         'image',
@@ -18,3 +19,4 @@ class Result extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 }
+

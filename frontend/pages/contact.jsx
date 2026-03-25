@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import Layout from '../components/Layout'
 import { useState } from 'react'
+import { submitContactMessage } from '../lib/api'
 
 const budgets = [
   '$50k+',
@@ -37,6 +38,7 @@ export default function ContactPage() {
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   const validateForm = () => {
     const newErrors = {}
@@ -91,9 +93,20 @@ export default function ContactPage() {
     }
 
     setLoading(true)
-    
-    // Simulate form submission (no backend yet)
-    setTimeout(() => {
+    setSubmitError('')
+
+    try {
+      await submitContactMessage({
+        first_name: formData.firstName.trim(),
+        last_name: formData.lastName.trim(),
+        email: formData.email.trim(),
+        company: formData.company.trim() || null,
+        budget: formData.budget,
+        country: formData.country,
+        details: formData.details.trim(),
+        marketing_opt_in: !!formData.marketingOptIn,
+      })
+
       setSubmitted(true)
       setFormData({
         firstName: '',
@@ -105,13 +118,16 @@ export default function ContactPage() {
         details: '',
         marketingOptIn: false,
       })
-      setLoading(false)
-      
+
       // Hide success message after 5 seconds
       setTimeout(() => {
         setSubmitted(false)
       }, 5000)
-    }, 500)
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Failed to submit. Please try again.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -182,6 +198,12 @@ export default function ContactPage() {
                       </svg>
                       Your information got sent without a problem! We'll be in touch soon.
                     </p>
+                  </div>
+                )}
+
+                {submitError && (
+                  <div className="mb-6 p-4 rounded-lg bg-red-50 border border-red-200">
+                    <p className="text-red-800 font-semibold">{submitError}</p>
                   </div>
                 )}
 

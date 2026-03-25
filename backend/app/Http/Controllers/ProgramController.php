@@ -21,7 +21,10 @@ class ProgramController extends Controller
     {
         $this->ensureAdmin($request);
 
-        $program = Program::create($this->validatedData($request));
+        $data = $this->validatedData($request);
+        $data = $this->applyImageUpload($request, $data);
+
+        $program = Program::create($data);
 
         return response()->json($program, 201);
     }
@@ -30,7 +33,10 @@ class ProgramController extends Controller
     {
         $this->ensureAdmin($request);
 
-        $program->update($this->validatedData($request, true));
+        $data = $this->validatedData($request, true);
+        $data = $this->applyImageUpload($request, $data);
+
+        $program->update($data);
 
         return response()->json($program);
     }
@@ -54,6 +60,12 @@ class ProgramController extends Controller
             'title' => [$isUpdate ? 'sometimes' : 'required', 'string', 'max:255'],
             'category' => [$isUpdate ? 'sometimes' : 'required', 'string', 'max:120'],
             'image' => 'nullable|string|max:255',
+            'image_file' => [
+                $isUpdate ? 'sometimes' : 'nullable',
+                'file',
+                'image',
+                'max:4096',
+            ],
             'summary' => 'nullable|string',
             'audience' => 'nullable|string|max:255',
             'duration' => 'nullable|string|max:100',
@@ -65,6 +77,17 @@ class ProgramController extends Controller
             'delivery' => 'nullable|array',
             'delivery.*' => 'string',
         ]);
+    }
+
+    private function applyImageUpload(Request $request, array $data): array
+    {
+        if ($request->hasFile('image_file')) {
+            $path = $request->file('image_file')->store('uploads/programs', 'public');
+            $data['image'] = '/storage/' . ltrim($path, '/');
+        }
+
+        unset($data['image_file']);
+        return $data;
     }
 
     private function ensureAdmin(Request $request): void

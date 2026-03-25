@@ -3,12 +3,55 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/a
 const TOKEN_KEY = 'auth_token'
 const USER_KEY = 'auth_user'
 
+function apiOrigin() {
+  return String(API_BASE_URL).replace(/\/api\/?$/, '')
+}
+
+function resolveBackendAssetUrl(value) {
+  if (!value) return null
+
+  const raw = String(value)
+  const origin = apiOrigin()
+
+  // Absolute URL: if it's pointing at /storage on a different origin (e.g. localhost without port),
+  // re-point it to the current API origin so it works in dev.
+  try {
+    const url = new URL(raw)
+    if (url.pathname && url.pathname.startsWith('/storage/')) {
+      return `${origin}${url.pathname}`
+    }
+    return raw
+  } catch {
+    // Not an absolute URL
+  }
+
+  if (raw.startsWith('/storage/')) {
+    return `${origin}${raw}`
+  }
+
+  // Treat other leading-slash paths as frontend public assets.
+  if (raw.startsWith('/')) return raw
+
+  return raw
+}
+
 function normalizeProgram(program) {
   return {
     ...program,
+    image: resolveBackendAssetUrl(program?.image),
     outcomes: Array.isArray(program?.outcomes) ? program.outcomes : [],
     curriculum: Array.isArray(program?.curriculum) ? program.curriculum : [],
     delivery: Array.isArray(program?.delivery) ? program.delivery : [],
+  }
+}
+
+function normalizeResult(result) {
+  return {
+    ...result,
+    slug: result?.slug ?? '',
+    title: result?.title ?? '',
+    description: result?.description ?? '',
+    image: resolveBackendAssetUrl(result?.image),
   }
 }
 
@@ -38,6 +81,37 @@ export async function fetchProgramBySlug(slug) {
   const data = await response.json()
 
   return normalizeProgram(data)
+}
+
+export async function fetchResults() {
+  const response = await fetch(`${API_BASE_URL}/results`)
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch results')
+  }
+
+  const data = await response.json()
+
+  if (!Array.isArray(data)) {
+    return []
+  }
+
+  return data.map(normalizeResult)
+}
+
+export async function fetchResultBySlug(slug) {
+  const response = await fetch(`${API_BASE_URL}/results/${encodeURIComponent(slug)}`)
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch result')
+  }
+
+  const data = await response.json()
+  return normalizeResult(data)
+}
+
+export async function submitContactMessage(payload) {
+  return postJson('/contact', payload)
 }
 
 async function postJson(path, payload, token) {

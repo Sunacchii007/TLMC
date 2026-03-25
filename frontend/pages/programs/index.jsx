@@ -340,7 +340,7 @@ export default function ProgramsHub() {
                 <div className="p-6 flex flex-col h-full">
                   <div className="overflow-hidden rounded-xl border border-gray-100 shadow-xs">
                     <img
-                      src={program.image || '/programs/placeholder.jpg'}
+                      src={program.image || '/man.png'}
                       alt={program.title}
                       className="h-44 w-full object-cover"
                     />

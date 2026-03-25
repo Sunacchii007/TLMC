@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\ResultController;
@@ -26,9 +29,21 @@ Route::get('/programs/{program:slug}', [ProgramController::class, 'show']);
 
 Route::get('/testimonials', [TestimonialController::class, 'index']);
 Route::get('/results', [ResultController::class, 'index']);
-Route::get('/results/{result}', [ResultController::class, 'show']);
+Route::get('/results/{result:slug}', [ResultController::class, 'show']);
+
+Route::post('/contact', [ContactController::class, 'store']);
 
 Route::middleware('jwt.auth')->group(function () {
+	Route::get('/admin/users', [AdminUserController::class, 'index']);
+	Route::get('/admin/users/{user}', [AdminUserController::class, 'show']);
+	Route::put('/admin/users/{user}', [AdminUserController::class, 'update']);
+	Route::delete('/admin/users/{user}', [AdminUserController::class, 'destroy']);
+
+	Route::get('/admin/contact-messages', [ContactMessageController::class, 'index']);
+	Route::get('/admin/contact-messages/unread-count', [ContactMessageController::class, 'unreadCount']);
+	Route::get('/admin/contact-messages/{contactMessage}', [ContactMessageController::class, 'show']);
+	Route::put('/admin/contact-messages/{contactMessage}/read', [ContactMessageController::class, 'markRead']);
+
 	Route::post('/programs', [ProgramController::class, 'store']);
 	Route::put('/programs/{program}', [ProgramController::class, 'update']);
 	Route::delete('/programs/{program}', [ProgramController::class, 'destroy']);
