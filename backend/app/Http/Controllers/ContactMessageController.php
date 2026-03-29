@@ -57,6 +57,29 @@ class ContactMessageController extends Controller
         return response()->json($contactMessage);
     }
 
+    public function markUnread(Request $request, ContactMessage $contactMessage)
+    {
+        $this->ensureAdmin($request);
+
+        if ($contactMessage->is_read) {
+            $contactMessage->forceFill([
+                'is_read' => false,
+                'read_at' => null,
+            ])->save();
+        }
+
+        return response()->json($contactMessage);
+    }
+
+    public function destroy(Request $request, ContactMessage $contactMessage)
+    {
+        $this->ensureAdmin($request);
+
+        $contactMessage->delete();
+
+        return response()->json(['message' => 'Message deleted']);
+    }
+
     private function ensureAdmin(Request $request): ?User
     {
         $user = $request->user();

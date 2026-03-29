@@ -36,6 +36,13 @@ export default function ProgramsPage() {
     outcomes_text: "",
     curriculum_text: "",
     delivery_text: "",
+
+    is_upcoming: false,
+    upcoming_city: "",
+    upcoming_venue: "",
+    upcoming_starts_on: "",
+    upcoming_ends_on: "",
+    upcoming_fee_text: "",
   });
 
   const load = useCallback(async () => {
@@ -78,6 +85,13 @@ export default function ProgramsPage() {
         outcomes: splitLines(form.outcomes_text),
         curriculum: splitLines(form.curriculum_text),
         delivery: splitLines(form.delivery_text),
+
+        is_upcoming: form.is_upcoming,
+        upcoming_city: form.is_upcoming ? (form.upcoming_city.trim() || null) : null,
+        upcoming_venue: form.is_upcoming ? (form.upcoming_venue.trim() || null) : null,
+        upcoming_starts_on: form.is_upcoming ? (form.upcoming_starts_on || null) : null,
+        upcoming_ends_on: form.is_upcoming ? (form.upcoming_ends_on || null) : null,
+        upcoming_fee_text: form.is_upcoming ? (form.upcoming_fee_text.trim() || null) : null,
       });
 
       setForm({
@@ -91,6 +105,13 @@ export default function ProgramsPage() {
         outcomes_text: "",
         curriculum_text: "",
         delivery_text: "",
+
+        is_upcoming: false,
+        upcoming_city: "",
+        upcoming_venue: "",
+        upcoming_starts_on: "",
+        upcoming_ends_on: "",
+        upcoming_fee_text: "",
       });
       setImageFile(null);
       await load();
@@ -216,6 +237,111 @@ export default function ProgramsPage() {
               className="mt-1 min-h-[90px] w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-gray-300 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-100"
             />
           </label>
+
+          <div className="md:col-span-2 rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-gray-800 dark:bg-gray-950">
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={form.is_upcoming}
+                onChange={(e) =>
+                  setForm((prev) => ({
+                    ...prev,
+                    is_upcoming: e.target.checked,
+                  }))
+                }
+                className="h-4 w-4"
+              />
+              <span className="text-sm font-semibold text-gray-900 dark:text-white">
+                Mark as upcoming program (event)
+              </span>
+            </label>
+
+            {form.is_upcoming ? (
+              <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+                <label className="block">
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+                    City
+                  </span>
+                  <input
+                    value={form.upcoming_city}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, upcoming_city: e.target.value }))
+                    }
+                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-gray-300 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-100"
+                    required
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+                    Venue
+                  </span>
+                  <input
+                    value={form.upcoming_venue}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, upcoming_venue: e.target.value }))
+                    }
+                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-gray-300 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-100"
+                    required
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+                    Starts on
+                  </span>
+                  <input
+                    type="date"
+                    value={form.upcoming_starts_on}
+                    onChange={(e) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        upcoming_starts_on: e.target.value,
+                      }))
+                    }
+                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-gray-300 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-100"
+                    required
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+                    Ends on
+                  </span>
+                  <input
+                    type="date"
+                    value={form.upcoming_ends_on}
+                    onChange={(e) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        upcoming_ends_on: e.target.value,
+                      }))
+                    }
+                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-gray-300 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-100"
+                    required
+                  />
+                </label>
+
+                <label className="block md:col-span-2">
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+                    Fee text
+                  </span>
+                  <input
+                    value={form.upcoming_fee_text}
+                    onChange={(e) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        upcoming_fee_text: e.target.value,
+                      }))
+                    }
+                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-gray-300 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-100"
+                    placeholder="3750 GBP Per Attendee"
+                    required
+                  />
+                </label>
+              </div>
+            ) : null}
+          </div>
 
           <label className="block">
             <span className="text-sm font-medium text-gray-700 dark:text-gray-200">

@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link'
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden">
@@ -46,12 +48,12 @@ export default function Hero() {
 
           {/* CTA Buttons */}
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-            <a
-              href="#contact"
+            <Link
+              href="/briefing"
               className="rounded-lg bg-gold-main px-8 py-3.5 text-base font-semibold text-primary-darker shadow-lg hover:shadow-xl hover:scale-105 hover:bg-gold-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-main transition-all duration-200"
             >
               Book a confidential call →
-            </a>
+            </Link>
             <a href="/programs" className="text-base font-semibold text-gold-main hover:text-gold-dark hover:underline underline-offset-4 transition-colors">
               View programs
             </a>

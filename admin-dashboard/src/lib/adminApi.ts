@@ -29,6 +29,12 @@ export type Program = {
   outcomes?: string[] | null;
   curriculum?: string[] | null;
   delivery?: string[] | null;
+  is_upcoming?: boolean;
+  upcoming_city?: string | null;
+  upcoming_venue?: string | null;
+  upcoming_starts_on?: string | null;
+  upcoming_ends_on?: string | null;
+  upcoming_fee_text?: string | null;
   created_at?: string;
   updated_at?: string;
 };
@@ -70,6 +76,33 @@ export type ContactMessage = {
   read_at?: string | null;
   created_at?: string;
   updated_at?: string;
+};
+
+export type BriefingRegistration = {
+  id: number;
+  reference_code: string;
+  program_slug?: string | null;
+  seminar_title: string;
+  city: string;
+  starts_on: string;
+  ends_on: string;
+  fee_text: string;
+  attendees_count: number;
+  status: string;
+  attendees?:
+    | Array<{
+        prefix: string;
+        first_name: string;
+        last_name: string;
+        position: string;
+      }>
+    | null;
+  billing?: Record<string, unknown> | null;
+  terms_accepted: boolean;
+  completed_at?: string | null;
+  created_at?: string;
+  updated_at?: string;
+  user?: Pick<AdminUser, "id" | "role" | "first_name" | "last_name" | "email" | "country"> | null;
 };
 
 function safeJsonParse(value: string | null) {
@@ -185,6 +218,13 @@ function programToFormData(input: ProgramUpsertInput, methodOverride?: "PUT") {
   appendStringArray(form, "outcomes", input.outcomes ?? undefined);
   appendStringArray(form, "curriculum", input.curriculum ?? undefined);
   appendStringArray(form, "delivery", input.delivery ?? undefined);
+
+  appendIfDefined(form, "is_upcoming", input.is_upcoming ? 1 : 0);
+  appendIfDefined(form, "upcoming_city", input.upcoming_city);
+  appendIfDefined(form, "upcoming_venue", input.upcoming_venue);
+  appendIfDefined(form, "upcoming_starts_on", input.upcoming_starts_on);
+  appendIfDefined(form, "upcoming_ends_on", input.upcoming_ends_on);
+  appendIfDefined(form, "upcoming_fee_text", input.upcoming_fee_text);
 
   if (input.image_file instanceof File) {
     form.append("image_file", input.image_file);
@@ -428,5 +468,53 @@ export async function markContactMessageRead(id: number) {
     method: "PUT",
     token,
     body: {},
+  });
+}
+
+export async function markContactMessageUnread(id: number) {
+  const token = getAdminToken();
+  if (!token) throw new Error("Not authenticated");
+
+  return request<ContactMessage>(`/admin/contact-messages/${id}/unread`, {
+    method: "PUT",
+    token,
+    body: {},
+  });
+}
+
+export async function deleteContactMessage(id: number) {
+  const token = getAdminToken();
+  if (!token) throw new Error("Not authenticated");
+
+  return request<{ message: string }>(`/admin/contact-messages/${id}`, {
+    method: "DELETE",
+    token,
+  });
+}
+
+export async function fetchBriefingRegistrations(params?: { limit?: number }) {
+  const token = getAdminToken();
+  if (!token) throw new Error("Not authenticated");
+
+  const search = new URLSearchParams();
+  if (typeof params?.limit === "number") search.set("limit", String(params.limit));
+  const qs = search.toString();
+
+  return request<BriefingRegistration[]>(
+    `/admin/briefing-registrations${qs ? `?${qs}` : ""}`,
+    {
+      method: "GET",
+      token,
+    }
+  );
+}
+
+export async function fetchBriefingRegistration(id: number) {
+  const token = getAdminToken();
+  if (!token) throw new Error("Not authenticated");
+
+  return request<BriefingRegistration>(`/admin/briefing-registrations/${id}`, {
+    method: "GET",
+    token,
   });
 }

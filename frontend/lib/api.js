@@ -114,6 +114,27 @@ export async function submitContactMessage(payload) {
   return postJson('/contact', payload)
 }
 
+export async function createBriefingRegistration(payload) {
+  const token = getAuthToken()
+  return postJson('/briefing-registrations', payload, token)
+}
+
+export async function fetchBriefingRegistration(id, referenceCode) {
+  const code = encodeURIComponent(referenceCode || '')
+  return requestJson(`/briefing-registrations/${encodeURIComponent(String(id))}?code=${code}`, {
+    method: 'GET',
+  })
+}
+
+export async function completeBriefingRegistration(id, payload) {
+  const token = getAuthToken()
+  return requestJson(`/briefing-registrations/${encodeURIComponent(String(id))}/complete`, {
+    method: 'PUT',
+    token,
+    payload,
+  })
+}
+
 async function postJson(path, payload, token) {
   return requestJson(path, {
     method: 'POST',

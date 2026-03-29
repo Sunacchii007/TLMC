@@ -62,6 +62,7 @@ class ProgramController extends Controller
             'image' => 'nullable|string|max:255',
             'image_file' => [
                 $isUpdate ? 'sometimes' : 'nullable',
+                'nullable',
                 'file',
                 'image',
                 'max:4096',
@@ -76,6 +77,37 @@ class ProgramController extends Controller
             'curriculum.*' => 'string',
             'delivery' => 'nullable|array',
             'delivery.*' => 'string',
+
+            'is_upcoming' => [$isUpdate ? 'sometimes' : 'nullable', 'boolean'],
+            'upcoming_city' => [
+                $isUpdate ? 'sometimes' : 'nullable',
+                'required_if:is_upcoming,1',
+                'string',
+                'max:120',
+            ],
+            'upcoming_venue' => [
+                $isUpdate ? 'sometimes' : 'nullable',
+                'required_if:is_upcoming,1',
+                'string',
+                'max:255',
+            ],
+            'upcoming_starts_on' => [
+                $isUpdate ? 'sometimes' : 'nullable',
+                'required_if:is_upcoming,1',
+                'date',
+            ],
+            'upcoming_ends_on' => [
+                $isUpdate ? 'sometimes' : 'nullable',
+                'required_if:is_upcoming,1',
+                'date',
+                'after_or_equal:upcoming_starts_on',
+            ],
+            'upcoming_fee_text' => [
+                $isUpdate ? 'sometimes' : 'nullable',
+                'required_if:is_upcoming,1',
+                'string',
+                'max:120',
+            ],
         ]);
     }
 

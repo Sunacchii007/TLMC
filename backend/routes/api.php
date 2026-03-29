@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminBriefingRegistrationController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\BriefingRegistrationController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\ResultController;
 use App\Http\Controllers\TestimonialController;
@@ -33,16 +35,26 @@ Route::get('/results/{result:slug}', [ResultController::class, 'show']);
 
 Route::post('/contact', [ContactController::class, 'store']);
 
+// Public briefing registration (2-step flow)
+Route::post('/briefing-registrations', [BriefingRegistrationController::class, 'store']);
+Route::get('/briefing-registrations/{briefingRegistration}', [BriefingRegistrationController::class, 'show']);
+Route::put('/briefing-registrations/{briefingRegistration}/complete', [BriefingRegistrationController::class, 'complete']);
+
 Route::middleware('jwt.auth')->group(function () {
 	Route::get('/admin/users', [AdminUserController::class, 'index']);
 	Route::get('/admin/users/{user}', [AdminUserController::class, 'show']);
 	Route::put('/admin/users/{user}', [AdminUserController::class, 'update']);
 	Route::delete('/admin/users/{user}', [AdminUserController::class, 'destroy']);
 
+	Route::get('/admin/briefing-registrations', [AdminBriefingRegistrationController::class, 'index']);
+	Route::get('/admin/briefing-registrations/{briefingRegistration}', [AdminBriefingRegistrationController::class, 'show']);
+
 	Route::get('/admin/contact-messages', [ContactMessageController::class, 'index']);
 	Route::get('/admin/contact-messages/unread-count', [ContactMessageController::class, 'unreadCount']);
 	Route::get('/admin/contact-messages/{contactMessage}', [ContactMessageController::class, 'show']);
 	Route::put('/admin/contact-messages/{contactMessage}/read', [ContactMessageController::class, 'markRead']);
+	Route::put('/admin/contact-messages/{contactMessage}/unread', [ContactMessageController::class, 'markUnread']);
+	Route::delete('/admin/contact-messages/{contactMessage}', [ContactMessageController::class, 'destroy']);
 
 	Route::post('/programs', [ProgramController::class, 'store']);
 	Route::put('/programs/{program}', [ProgramController::class, 'update']);

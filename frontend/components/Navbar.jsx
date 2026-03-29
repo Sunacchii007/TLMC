@@ -5,12 +5,24 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import { getAuthUser, logout } from '../lib/api'
 
+const NAV_LINKS = [
+  { href: '/', label: 'Home', id: 'home' },
+  { href: '/programs', label: 'Programs', id: 'programs' },
+  { href: '/approach', label: 'Approach', id: 'approach' },
+  { href: '/engagements', label: 'Engagements', id: 'engagements' },
+  { href: '/results', label: 'Results', id: 'results' },
+  { href: '/contact', label: 'Contact', id: 'contact' },
+]
+
 export default function Navbar() {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const [authUser, setAuthUser] = useState(null)
+
+  const forceScrolled = router.pathname !== '/'
+  const navIsScrolled = forceScrolled || isScrolled
 
   useEffect(() => {
     const syncAuth = () => {
@@ -54,22 +66,13 @@ export default function Navbar() {
     }
   }, [open])
 
-  const navLinks = [
-    { href: '/', label: 'Home', id: 'home' },
-    { href: '/programs', label: 'Programs', id: 'programs' },
-    { href: '/approach', label: 'Approach', id: 'approach' },
-    { href: '/engagements', label: 'Engagements', id: 'engagements' },
-    { href: '/results', label: 'Results', id: 'results' },
-    { href: '/contact', label: 'Contact', id: 'contact' },
-  ]
-
   useEffect(() => {
     if (router.pathname.startsWith('/programs')) {
       setActiveSection('programs')
       return
     }
 
-    const matchingLink = navLinks.find((link) => link.href === router.pathname)
+    const matchingLink = NAV_LINKS.find((link) => link.href === router.pathname)
     setActiveSection(matchingLink ? matchingLink.id : '')
   }, [router.pathname])
 
@@ -87,7 +90,7 @@ export default function Navbar() {
     <>
       <nav 
         className={`navbar-main fixed w-full top-0 left-0 z-50 transition-all duration-300 ${
-          isScrolled 
+          navIsScrolled 
             ? 'navbar-scrolled' 
             : 'navbar-transparent'
         }`}
@@ -105,7 +108,7 @@ export default function Navbar() {
               <img 
                 src="/logo-wide.png" 
                 className={`h-8 md:h-10 max-w-[200px] object-contain transition-all duration-300 ${
-                  isScrolled ? 'navbar-logo-dark' : 'navbar-logo-light'
+                  navIsScrolled ? 'navbar-logo-dark' : 'navbar-logo-light'
                 }`} 
                 alt="Leadership Development Logo" 
               />
@@ -113,7 +116,7 @@ export default function Navbar() {
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center space-x-1">
-              {navLinks.map((link) => (
+              {NAV_LINKS.map((link) => (
                 <Link
                   key={link.id}
                   href={link.href}
@@ -134,7 +137,7 @@ export default function Navbar() {
                   <Link
                     href="/profile"
                     onClick={handleLinkClick}
-                    className="hidden lg:inline-flex text-sm font-semibold text-primary-dark hover:text-gold-main transition"
+                    className="navbar-link hidden lg:inline-flex"
                   >
                     Profile
                   </Link>
@@ -151,7 +154,7 @@ export default function Navbar() {
                   <Link
                     href="/login"
                     onClick={handleLinkClick}
-                    className="hidden lg:inline-flex text-sm font-semibold text-primary-dark hover:text-gold-main transition"
+                    className="navbar-link hidden lg:inline-flex"
                   >
                     Login
                   </Link>
@@ -243,7 +246,7 @@ export default function Navbar() {
             {/* Mobile Navigation Links */}
             <nav className="flex-1 overflow-y-auto py-6">
               <ul className="space-y-1 px-6">
-                {navLinks.map((link) => (
+                {NAV_LINKS.map((link) => (
                   <li key={link.id}>
                     <Link
                       href={link.href}

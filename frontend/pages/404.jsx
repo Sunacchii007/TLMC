@@ -8,7 +8,7 @@ export default function NotFound() {
         <p className="mt-3 text-lg text-gray-700">We couldn’t find that page.</p>
         <div className="mt-6 flex gap-3 justify-center">
           <Link href="/" className="btn-outline-dark">Back to home</Link>
-          <a className="btn-gold" href="#contact">Request a briefing</a>
+          <Link href="/briefing" className="btn-gold">Request a briefing</Link>
         </div>
       </div>
     </div>

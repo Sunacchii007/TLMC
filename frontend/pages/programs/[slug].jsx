@@ -106,12 +106,12 @@ export default function ProgramPage({ program }) {
               <span className="rounded-full border border-gold-main/30 bg-primary-darker/60 px-4 py-2">Format: {currentProgram.format}</span>
             </div>
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="#cta"
+              <Link
+                href={`/briefing?program=${encodeURIComponent(currentProgram.slug)}`}
                 className="rounded-lg bg-gold-main px-8 py-3.5 text-base font-semibold text-primary-darker shadow-lg hover:shadow-xl hover:scale-105 hover:bg-gold-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-main transition-all duration-200"
               >
                 Request a briefing
-              </a>
+              </Link>
               <Link href="/programs" className="text-base font-semibold text-gold-main hover:text-gold-dark hover:underline underline-offset-4">
                 View all programs
               </Link>
@@ -170,12 +170,12 @@ export default function ProgramPage({ program }) {
                 <div><span className="font-semibold text-gray-900">Duration:</span> {currentProgram.duration}</div>
                 <div><span className="font-semibold text-gray-900">Format:</span> {currentProgram.format}</div>
               </div>
-              <a
-                href="#cta"
+              <Link
+                href={`/briefing?program=${encodeURIComponent(currentProgram.slug)}`}
                 className="mt-5 inline-flex w-full justify-center rounded-lg bg-gold-main px-5 py-3 text-sm font-semibold text-primary-darker shadow-md hover:shadow-lg hover:bg-gold-dark transition"
               >
                 Schedule a briefing
-              </a>
+              </Link>
             </div>
 
             <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
@@ -207,12 +207,12 @@ export default function ProgramPage({ program }) {
             We tailor each engagement to your board, CEO, and executive team. Share your priorities and we will propose the right program design.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="mailto:info@example.com"
+            <Link
+              href={`/briefing?program=${encodeURIComponent(currentProgram.slug)}`}
               className="rounded-lg bg-gold-main px-8 py-3.5 text-base font-semibold text-primary-darker shadow-lg hover:shadow-xl hover:scale-105 hover:bg-gold-dark transition"
             >
-              Email us
-            </a>
+              Start registration
+            </Link>
             <Link
               href="/"
               className="text-base font-semibold text-gold-main hover:text-gold-dark hover:underline underline-offset-4"

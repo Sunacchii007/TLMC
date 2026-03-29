@@ -38,6 +38,11 @@ const navItems: NavItem[] = [
     path: "/results",
   },
   {
+    icon: <PageIcon />,
+    name: "Registrations",
+    path: "/registrations",
+  },
+  {
     icon: <MailIcon />,
     name: "Messages",
     path: "/messages",

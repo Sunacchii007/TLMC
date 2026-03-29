@@ -68,6 +68,7 @@ class ResultController extends Controller
             'image' => 'nullable|string|max:255',
             'image_file' => [
                 $isUpdate ? 'sometimes' : 'nullable',
+                'nullable',
                 'file',
                 'image',
                 'max:4096',
