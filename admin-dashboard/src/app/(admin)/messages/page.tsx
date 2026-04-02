@@ -42,9 +42,14 @@ export default function MessagesPage() {
   const [selected, setSelected] = useState<ContactMessage | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const load = useCallback(async (options?: { silent?: boolean }) => {
+    const silent = options?.silent === true;
+
+    if (!silent) {
+      setLoading(true);
+    }
     setError(null);
+
     try {
       const data = await fetchContactMessages();
       const next = Array.isArray(data) ? data : [];
@@ -54,15 +59,23 @@ export default function MessagesPage() {
       setError(e instanceof Error ? e.message : "Failed to load messages");
       return [] as ContactMessage[];
     } finally {
-      setLoading(false);
+      if (!silent) {
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     void load();
 
-    const intervalId = window.setInterval(() => void load(), 30000);
-    return () => window.clearInterval(intervalId);
+    const onChanged = () => void load({ silent: true });
+    window.addEventListener(CONTACT_MESSAGES_CHANGED, onChanged);
+
+    const intervalId = window.setInterval(() => void load({ silent: true }), 2500);
+    return () => {
+      window.removeEventListener(CONTACT_MESSAGES_CHANGED, onChanged);
+      window.clearInterval(intervalId);
+    };
   }, [load]);
 
   const unreadCount = useMemo(
@@ -166,17 +179,9 @@ export default function MessagesPage() {
             Messages
           </h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            Contact form submissions ({unreadCount} unread)
+            Contact form submissions ({unreadCount} unread), auto-updating
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => void load()}
-          className="inline-flex items-center justify-center rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-white/[0.03]"
-        >
-          Refresh
-        </button>
       </div>
 
       {error ? (

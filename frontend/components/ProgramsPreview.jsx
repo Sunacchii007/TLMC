@@ -35,7 +35,7 @@ export default function ProgramsPreview() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.12em] text-gold-main">Programs</p>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary-dark mt-2">Executive & board engagements</h2>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary-dark mt-2">Executive & board programs</h2>
             <p className="text-lg text-gray-600 mt-3 max-w-2xl">
               Purpose-built for CEOs, boards, and executive teams to align strategy, accelerate decisions, and deliver measurable outcomes.
             </p>

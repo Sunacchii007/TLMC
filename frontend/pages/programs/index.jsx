@@ -129,7 +129,7 @@ export default function ProgramsHub() {
               Executive Programs
             </h1>
             <p className="mt-6 text-lg leading-8 text-text-light/80">
-              Engagements engineered for decision velocity, strategic alignment, and measurable leadership outcomes. Choose from strategic, functional, and sector-focused offerings.
+              Programs engineered for decision velocity, strategic alignment, and measurable leadership outcomes. Choose from strategic, functional, and sector-focused offerings.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               {availableCategories.map((cat) => (

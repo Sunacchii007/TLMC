@@ -30,7 +30,7 @@ export default function ApproachPage() {
         </div>
       </section>
 
-      <section className="py-14 md:py-18">
+      <section className="py-14 md:py-20">
         <div className="container">
           <WhyChooseUs />
         </div>

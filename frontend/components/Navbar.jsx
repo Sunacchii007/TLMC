@@ -9,7 +9,6 @@ const NAV_LINKS = [
   { href: '/', label: 'Home', id: 'home' },
   { href: '/programs', label: 'Programs', id: 'programs' },
   { href: '/approach', label: 'Approach', id: 'approach' },
-  { href: '/engagements', label: 'Engagements', id: 'engagements' },
   { href: '/results', label: 'Results', id: 'results' },
   { href: '/contact', label: 'Contact', id: 'contact' },
 ]
@@ -228,7 +227,7 @@ export default function Navbar() {
               >
                 <img 
                   src="/logo-wide.png" 
-                  className="h-8 max-w-[180px] object-contain" 
+                  className="h-8 max-w-[180px] object-contain navbar-logo-light" 
                   alt="Logo" 
                 />
               </Link>

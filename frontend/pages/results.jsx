@@ -49,7 +49,7 @@ export default function ResultsPage({ results = [], loadError = null }) {
         </div>
       </section>
 
-      <section className="py-14 md:py-18 bg-gray-50">
+      <section className="py-14 md:py-20 bg-gray-50">
         <div className="container">
           <div className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
             <div className="mb-8">

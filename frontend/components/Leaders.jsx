@@ -44,7 +44,7 @@ export default function Leaders() {
               href="#pricing" 
               className="btn-gold-primary inline-block font-medium py-3 px-8 rounded-lg"
             >
-              View leadership engagements
+              View upcoming programs
             </a>
           </motion.div>
         </div>

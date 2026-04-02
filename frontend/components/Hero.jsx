@@ -34,7 +34,7 @@ export default function Hero() {
           </div>
 
           {/* Main heading with gradient */}
-          <h1 className="text-6xl font-bold tracking-tight text-text-light sm:text-7xl lg:text-8xl">
+          <h1 className="text-4xl font-bold tracking-tight text-text-light sm:text-6xl lg:text-8xl">
             <span className="block">Elevate how leaders</span>
             <span className="block bg-clip-text text-transparent bg-gradient-to-r from-gold-main via-gold-dark to-gold-main">
               think, decide, and deliver

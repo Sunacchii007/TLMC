@@ -89,7 +89,7 @@ export default function ProgramPage({ program }) {
 
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary-dark via-[#041729] to-primary-darker" />
-        <div className="relative isolate px-6 pt-20 pb-14 lg:px-8 sm:pt-22 lg:pt-24">
+        <div className="relative isolate px-6 pt-20 pb-14 lg:px-8 sm:pt-24 lg:pt-24">
           <div className="mx-auto max-w-4xl text-center">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-gold-main border border-gold-main/30 bg-gold-main/10">
               {currentProgram.category}

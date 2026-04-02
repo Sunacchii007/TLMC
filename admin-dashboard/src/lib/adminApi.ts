@@ -1,5 +1,5 @@
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+  process.env.NEXT_PUBLIC_API_URL || "https://api.medxd.me";
 
 const TOKEN_KEY = "admin_auth_token";
 const USER_KEY = "admin_auth_user";

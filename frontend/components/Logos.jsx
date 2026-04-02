@@ -26,7 +26,7 @@ export default function Logos() {
               Proven results across boards, CEOs, and executive teams
             </h2>
             <p className="text-lg text-gray-700 leading-relaxed">
-              Engagements that improve decision velocity, tighten alignment, and keep leaders accountable to the outcomes that matter.
+              Programs that improve decision velocity, tighten alignment, and keep leaders accountable to the outcomes that matter.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -59,7 +59,7 @@ export default function Logos() {
                 "In 30 months, the board reduced executive turnover by 32% while accelerating time-to-market by 18%."
               </p>
               <p className="text-xs text-gray-500 mt-3">
-                Results from client engagements. Names withheld for confidentiality.
+                Results from client programs. Names withheld for confidentiality.
               </p>
             </div>
           </motion.div>
